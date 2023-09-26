@@ -227,3 +227,26 @@ Server :8083 handled request 3cb10942-38df-4f67-914f-b0175d4b21b4
 ## Project 3: Build and Deploy a URL Shortener
 
 Write-up coming momentarily.
+
+## Project 4: Instrument with OpenTelemetry
+
+In this project, you'll instrument an HTTP server to emit traces to Honeycomb, a popular observability platform that lets you explore OpenTelemetry traces and metrics. 
+
+### Iteration 1: Quickstart
+
+To get us started, we'll rely on the [Quickstart](https://docs.honeycomb.io/quickstart/) example provided by Honeycomb.
+
+#### Acceptance Criteria
+1. Create a throwaway project to try out instrumenting and follow the Quickstart guide.
+2. Issue multiple requests against your running server to capture traces.
+3. Go to the Honeycomb dashboard to observe your traces.
+
+### Iteration 2: Instrument ZipDB
+
+In this iteration, you'll use what you learned from the previous one to add traces to the ZipDB REST API.
+
+#### Acceptance Criteria
+1. Instrument all your API endpoints
+2. Issue multiple requests against your running server to capture traces.
+3. Go to the Honeycomb dashboard to observe your traces.
+. 
