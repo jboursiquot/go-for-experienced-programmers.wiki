@@ -119,7 +119,8 @@ func main() {
 :three: Try to run the program.
 
 ```
-$ go run main.go
+$ go build -o program .
+$ ./program
 
 ```
 
