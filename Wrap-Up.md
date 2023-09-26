@@ -6,9 +6,9 @@ Now that you have a firmer grasp on Go and some of its capabilities, you'll want
 
 ## Resource
 
-### Solutions to Exercises
+### Solutions to Exercises & Challenges
 
-https://github.com/jboursiquot/go-in-3-weeks
+https://github.com/jboursiquot/go-for-experienced-programmers
 
 ### Required Reading
 

@@ -9,7 +9,7 @@
 * [HTTP Resiliency][http-resiliency]
 * [Dependencies][dependencies]
 * [Concurrency][concurrency]
-* [Targetted Practice][challenges]
+* [Challenges][challenges]
 * [Projects][projects]
 * [Wrap-Up][wrap-up]
 
