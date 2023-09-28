@@ -15,6 +15,8 @@ In the first iteration of the project, you'll start by loading all locations fro
 4. You have a `cmd/zipdb` executable that, upon initialization, reads all locations from the text file into memory for lookup.
 5. Your executable exposes an HTTP server on port `8080` and allows the retrieval of a locattion using a `GET localhost:8080/<zip>` request. You may use a third-party router or muxer if you wish (e.g. Chi, Gin, etc).
 
+> Sample solution: https://github.com/jboursiquot/zipdb/tree/iteration1
+
 #### Sample Output
 
 ```bash
@@ -31,8 +33,6 @@ $ curl -s localhost:8080/90210 | jq
 }
 ```
 
-> Sample solution at [https://github.com/jboursiquot/zipdb](https://github.com/jboursiquot/zipdb/tree/iteration1) under branch `iteration1`.
-
 ### Iteration 2: Seed and Serve
 
 In this iteration, you replace the in-memory store used for lookup with a seeded SQLite database. You'll use the same text file as before but this time, you'll have a dedicated executable for seeding your database.
@@ -45,7 +45,7 @@ Equiped with a database, you'll use an ORM to faciliate querying and mapping res
 3. Refactor your HTTP server to perform the `Location` lookup from the database.
 4. The output of `GET localhost:8080/<zip>` should not change.
 
-> Sample solution at [https://github.com/jboursiquot/zipdb](https://github.com/jboursiquot/zipdb/tree/iteration2) under branch `iteration2`.
+> Sample solution: https://github.com/jboursiquot/zipdb/tree/iteration2
 
 ### Iteration 3: Complete CRUD
 
@@ -112,7 +112,7 @@ Date: Tue, 26 Sep 2023 07:16:40 GMT
 Content-Length: 10
 ```
 
-> Sample solution at [https://github.com/jboursiquot/zipdb](https://github.com/jboursiquot/zipdb/tree/iteration3) under branch `iteration3`.
+> Sample solution: https://github.com/jboursiquot/zipdb/tree/iteration3
 
 ## Project 2: Build a Load Balancer
 
@@ -130,13 +130,17 @@ Your task is to create a type (i.e. `LoadBalancer`) that will be initialized wit
 5. Your `LoadBalance` itself must have its own HTTP server listening on a port (e.g. `8080`) in order to receive requests that it can then proxy to the servers it's aware of.
 6. The `LoadBalancer` can use a round-robin algorithm to select the next available server each time it receives a request from a client.
 
+> Sample solution https://github.com/jboursiquot/loadbalancer/tree/iteration1
+
 ### Iteration 2: Health Checks
 
 In this iteration, you'll make the server health check a bit more sophisticated but only enough to exercise the ability of the  `LoadBalancer` to resiliently route traffic to healthy nodes.
 
 #### Acceptance Criteria
 1. The `Server`'s `/health` endpoint has a 50/50 chance of returning a `200 OK` or a `500 Internal Server Error`.
-2. The `LoadBalancer`'s check for the next available server to route requests to need to verify the server it has selected via the round-robin is indead healthy before routing traffic to it. If not, it tries for the next server in its list.
+2. The `LoadBalancer`'s check for the next available server to route requests to need to verify the server it has selected via the round-robin is indeed healthy before routing traffic to it. If not, it tries for the next server in its list.
+
+> Sample solution https://github.com/jboursiquot/loadbalancer/tree/iteration2
 
 ### Iteration 3: Graceful Shutdown
 
@@ -147,6 +151,8 @@ In this iteration you'll capture an OS signal (e.g. CTRL-C) that will prompt the
 2. `Stop` method on your `LoadBalancer` should iterate over its list of `Server`s and call `Stop()` on them in turn.
 3. When your load balancer is running, `CTRL-C` should be trapped and perform the shutdown (emit some log output to show the sequence of events as they occur).
 
+> Sample solution https://github.com/jboursiquot/loadbalancer/tree/iteration3
+
 ### Iteration 4: Request Modification
 
 One of the capabilities of load balancers is their ability to modify the request in some way before passing it onto the downstream servers. In this iteration, you'll check an incoming request for the presence of an `X-Request-ID` header and if absent, you'll set it before passing the request onto a server.
@@ -154,6 +160,8 @@ One of the capabilities of load balancers is their ability to modify the request
 #### Acceptance Criteria
 1. Before `LoadBalancer` forwards request onto a server, check the request header and add it if missing.
 2. Use a UUID for the request ID header, log it out from the `LoadBalancer` as well as on the receiving end (i.e. `Server`) when received so that you can visually verify.
+
+> Sample solution https://github.com/jboursiquot/loadbalancer/tree/iteration4
 
 #### Sample Output
 
@@ -226,7 +234,48 @@ Server :8083 handled request 3cb10942-38df-4f67-914f-b0175d4b21b4
 
 ## Project 3: Build and Deploy a URL Shortener
 
-Write-up coming momentarily.
+This project will involve several parts, including writing and deploying a Lambda on AWS. Some familiarity with the AWS ecosystem will be helpful, however, if you want a complete walkthrough of orchestrating Lambdas to build solutions, check out my [Serverless Go Orchestration on AWS](https://github.com/jboursiquot/serverless-go-orchestration-on-aws-course/wiki) training material.
+
+### Iteration 1: Shortening URLs
+
+In this iteration, keep it simple. Simply create an executable (e.g. `cmd/shorten) that you can use to test out your URL-shortening capability.
+
+#### Acceptance Criteria
+
+1. You have a module `github.com/your-username/urlshortener` (or similar) where your code lives.
+2. You have separated url-shortening logic into its own `urlshortener` package.
+3. You have unit tests for your package (i.e. `urlshortener_test`) that exercise your logic.
+4. You have a `cmd/shortened` executable that imports and uses your package to shorten URLs passed in via a command line flag or argument
+
+> Sample solution: https://github.com/jboursiquot/shorty/tree/iteration1
+
+### Iteration 2: Build a Lambda Function and Deploy to AWS
+
+This iteration will challenge you to figure out how to deploy your Go executable as a Lambda function. Again, refer to the aforementioned Serverless Go training material as a guide for getting through this part. You’ll be using CloudFormation as well for this part so learn to love YAML.
+
+Since your Lambda will need to be invoked via AWS API Gateway, requests will get routed to your function as HTTP payloads, just as if your server was invoked via a HTTP client. Gin is a recommended router for building HTTP servers in Go so investigate that as well. You may find the [the Lambda Go API proxy project](https://github.com/awslabs/aws-lambda-go-api-proxy/tree/master) useful when you use a framework like Gin or others to build HTTP APIs that get invoked through API Gateway.
+
+#### Acceptance Criteria
+
+1. Add a new `functions` folder to the root of your module where you’ll put your Lambda function code.
+2. You have an HTTP server that can receive incoming requests proxied through API Gateway.
+3. Your router can handle a `POST /shorten` request that accepts a JSON payload with the URL to be shortened and return a JSON payload with the shortened version.
+4. Your router also supports a `GET /:key` endpoint that uses the `key` you generated in the POST request to redirect the client to the matching long URL when you have persistent storage available (that’s for the next iteration).
+
+> > Sample solution: https://github.com/jboursiquot/shorty/tree/iteration2
+
+### Iteration 3: Store URLs in DynamoDB
+
+This iteration is where you add the missing piece for a complete solution: storage. Without the ability to store shortened URLs, calling the `GET /:key` endpoint won’t really be able to forward anywhere since Lambdas have ephemeral storage. This means you need to introduce a more persistent mechanism to store and retrieve the URLs you shorten. You’ll use the [DynamoDB Go SDK](github.com/aws/aws-sdk-go-v2/service/dynamodb) for this.
+
+#### Acceptance Criteria
+
+1. You have a new `DB` custom type that serves as a wrapper for your DynamoDB client interactions. You only need support for two methods in the SDK, `PutItem` and `GetItem` so define a local interface with only those methods to make it easier to stub out the DynamoDB interactions like we did in the Interfaces section of the training.
+2. Add tests for your `DB` type.
+3. Integrate your `DB` type’s methods into your Lambda function.
+4. Fully support the `GET /:key` endpoint by forwarding the client to the shortened URL.
+
+> Sample solution: https://github.com/jboursiquot/shorty/tree/iteration3
 
 ## Project 4: Instrument with OpenTelemetry
 
