@@ -1,6 +1,6 @@
 Let's see how interfaces allow you to create flexible and more testable programs.
 
-## Writing More Testable Code
+## Interface Basics
 
 Go's interface type is one of its most powerful concepts and something you'll want to become familiar with right away as it is leveraged extensively in production-grade code. In the following exercise, you'll work with interfaces to mock the interaction with AWS DynamoDB.
 
@@ -10,8 +10,7 @@ Go's interface type is one of its most powerful concepts and something you'll wa
 - Read ["Interfaces"](https://tour.golang.org/methods/9) from the Go Tour
 - Read ["Interfaces are implemented implicitly"](https://tour.golang.org/methods/10) from the Go Tour
 
-> :bulb: The single-method interface is a powerful concept in Go. Though not required or enforced, when appropriate, it is often more advantageous to define multiple single-method interfaces than it is to have one large, multi-method interface. Check out [this video](https://www.youtube.com/watch?v=F4wUrj6pmSI) for a deeper appreciation for interfaces.
-
+> :bulb: The single-method interface is a powerful concept in Go. Though not required or enforced, when appropriate, it is often more advantageous to define multiple single-method interfaces than it is to have one large, multi-method interface.
 
 ## Exercise 1
 
@@ -59,6 +58,78 @@ Terry | 345 Charles Ave, Gergetown, DC 20007
 
 - Read about [Stringers](https://tour.golang.org/methods/17) in the Go Tour
 - Learn more about the [Stringer interface](https://golang.org/pkg/fmt/#Stringer)
+
+## Use interfaces for dependency injection and mocking
+
+Go's interface type is one of its most powerful concepts and something you'll want to become familiar with right away as it is leveraged extensively in production-grade code.
+ 
+### Example
+
+```go
+type Storage interface {
+    Save(data string) error
+}
+
+type MyService struct {
+    storage Storage
+}
+
+func (s *MyService) DoSomething(data string) error {
+    return s.storage.Save(data)
+}
+```
+### Spotting opportunities for interfaces
+
+Consider the following code:
+
+```go
+package mypackage
+
+import (
+	"context"
+	"fmt"
+	"os"
+
+	"github.com/aws/aws-sdk-go/aws"
+	"github.com/aws/aws-sdk-go/service/dynamodb"
+	"github.com/aws/aws-sdk-go/service/dynamodb/dynamodbattribute"
+)
+
+type Person struct {
+	Name string
+}
+
+var client *dynamodb.DynamoDB
+
+func main() {
+    client = dynamodb.New(aws.NewConfig().WithRegion("us-east-1")),
+
+	ctx := context.Background()
+	person := &Person{Name: "John Doe"}
+
+    item, err := dynamodbattribute.MarshalMap(p)
+	if err != nil {
+        log.Fatalln("failed to marshal person for storage: %s", err)
+	}
+
+	input := &dynamodb.PutItemInput{
+        Item:      item,
+		TableName: aws.String(os.Getenv("TABLE_NAME")),
+	}
+
+	_, err := client.PutItemWithContext(ctx, input)
+	if err != nil {
+		fmt.Printf("Failed to save person: %v\n", err)
+	}
+}
+```
+
+The above code is hard to test for a number of reasons:
+
+1. All behavior is bundled inside of `main`
+2. AWS config is hard-coded
+3. Tight coupling of DynamoDB client global
+4. No error handling abstraction
 
 ## Exercise 2
 
@@ -119,10 +190,9 @@ func (s *DynamoDBSaver) Save(ctx context.Context, p *Person) error {
 > At no point will your code interact directly with DynamoDB.
 
 ### Objectives
-
-1. Learn to create an interface type.
-2. Learn to implicitly implement the functionality of an interface.
-3. Leverage interfaces during testing.
+1. Create an interface type to provide dependency injection
+2. Implicitly implement the functionality of an interface
+3. Leverage interfaces during testing by writing stubs/mocks
 
 ## Summary
 

@@ -2,7 +2,7 @@ Let's now familiarize ourselves with the basic types and constructs that Go offe
 
 ### Go Proverbs
 
-The set of exercises in this section of the course will make use of a set of sayings (proverbs) that we in the community take to heart when working with Go. These proverbs originate from a [conference talk](https://www.youtube.com/watch?v=PAAkCSZUG1c) given by one of the creators of the language, Rob Pike.
+The exercises in this section will make use of a set of sayings (proverbs) that we in the community take to heart when working with Go. These proverbs originate from a [conference talk](https://www.youtube.com/watch?v=PAAkCSZUG1c) given by one of the creators of the language, Rob Pike.
 
 ```
 Don't communicate by sharing memory, share memory by communicating.
@@ -76,7 +76,7 @@ Your program output should look like the following:
 
 ### Exercise 2
 
-In this exercise your task is to work with our original set of proverbs once more to count the occurrence of each character per line. You will need to make use of several of the concepts you've learned about so far, including variables, values, for and range, slices, and now maps and functions.
+In this exercise your task is to work with our original set of proverbs once more to count the occurrence of each character per line. You will need to make use of several of the concepts you've learned about so far, including variables, values, for/range, slices, and now maps and functions.
 
 #### What you need to know
 
@@ -175,7 +175,7 @@ In this exercise, you will build on what you've done in the previous exercise bu
 3. Reading a file's content yields a slice of bytes ([]byte). If you're working with strings, you may need to make a type conversion.
 4. Your program's output should be the exact same as the previous exercise.
 
-> :bulb: Most of your program will not change. Use the standard library to find the means of reading a file (in whole, to keep things simple for now), and using that content to do what you were doing before.
+> :bulb: Most of your program will not change. Use the standard library to find the means of reading a file (all at once to keep things simple for now), and using that content to do what you were doing before.
 
 ## Summary
 

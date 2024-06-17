@@ -30,19 +30,19 @@ func main() {
 
 When we run this program, our output will look similar to the following:
 
-```
+```bash
 ...
-2020/04/20 14:14:46 5428 CLOSED (dial tcp [::1]:5428: connect: connection refused)
-2020/04/20 14:14:46 5429 CLOSED (dial tcp [::1]:5429: connect: connection refused)
-2020/04/20 14:14:46 5430 CLOSED (dial tcp [::1]:5430: connect: connection refused)
-2020/04/20 14:14:46 5431 CLOSED (dial tcp [::1]:5431: connect: connection refused)
-2020/04/20 14:14:46 5432 OPEN
-2020/04/20 14:14:46 5433 CLOSED (dial tcp [::1]:5433: connect: connection refused)
-2020/04/20 14:14:46 5434 CLOSED (dial tcp [::1]:5434: connect: connection refused)
-2020/04/20 14:14:46 5435 CLOSED (dial tcp [::1]:5435: connect: connection refused)
-2020/04/20 14:14:46 5436 CLOSED (dial tcp [::1]:5436: connect: connection refused)
-2020/04/20 14:14:46 5437 CLOSED (dial tcp [::1]:5437: connect: connection refused)
-2020/04/20 14:14:46 5438 CLOSED (dial tcp [::1]:5438: connect: connection refused)
+2024/05/20 14:14:46 5428 CLOSED (dial tcp [::1]:5428: connect: connection refused)
+2024/05/20 14:14:46 5429 CLOSED (dial tcp [::1]:5429: connect: connection refused)
+2024/05/20 14:14:46 5430 CLOSED (dial tcp [::1]:5430: connect: connection refused)
+2024/05/20 14:14:46 5431 CLOSED (dial tcp [::1]:5431: connect: connection refused)
+2024/05/20 14:14:46 5432 OPEN
+2024/05/20 14:14:46 5433 CLOSED (dial tcp [::1]:5433: connect: connection refused)
+2024/05/20 14:14:46 5434 CLOSED (dial tcp [::1]:5434: connect: connection refused)
+2024/05/20 14:14:46 5435 CLOSED (dial tcp [::1]:5435: connect: connection refused)
+2024/05/20 14:14:46 5436 CLOSED (dial tcp [::1]:5436: connect: connection refused)
+2024/05/20 14:14:46 5437 CLOSED (dial tcp [::1]:5437: connect: connection refused)
+2024/05/20 14:14:46 5438 CLOSED (dial tcp [::1]:5438: connect: connection refused)
 ...
 ```
 
@@ -98,30 +98,31 @@ func main() {
 
 If we invoke the program with a wider range than the host environment is configured to allow, trouble may ensue.
 
-```
-$ go run main.go -from 5000 -to 65535
-```
+> Let's introduce a real-world constraint on the program using [`ulimit`](https://www.mongodb.com/docs/manual/reference/ulimit/#ulimit). We'll limit the number of allowed file descriptors available to the program which in turn limits the number of network connections it can open.
 
 ```
-2020/05/20 17:59:49 5078 CLOSED (dial tcp 127.0.0.1:5078: connect: connection refused)
-2020/05/20 17:59:49 5310 CLOSED (dial tcp 127.0.0.1:5310: connect: connection refused)
-2020/05/20 17:59:49 5353 CLOSED (dial tcp 127.0.0.1:5353: connect: connection refused)
-2020/05/20 17:59:49 5094 CLOSED (dial tcp 127.0.0.1:5094: connect: connection refused)
-2020/05/20 17:59:49 5275 CLOSED (dial tcp 127.0.0.1:5275: connect: connection refused)
-2020/05/20 17:59:49 5077 CLOSED (dial tcp 127.0.0.1:5077: connect: connection refused)
-2020/05/20 17:59:50 5273 CLOSED (dial tcp 127.0.0.1:5273: connect: connection refused)
-2020/05/20 17:59:50 18385 CLOSED (dial tcp 127.0.0.1:18385: socket: too many open files)
-2020/05/20 17:59:50 17716 CLOSED (dial tcp 127.0.0.1:17716: socket: too many open files)
-2020/05/20 17:59:50 17838 CLOSED (dial tcp 127.0.0.1:17838: socket: too many open files)
-2020/05/20 17:59:50 18635 CLOSED (dial tcp 127.0.0.1:18635: socket: too many open files)
-2020/05/20 17:59:50 18386 CLOSED (dial tcp 127.0.0.1:18386: socket: too many open files)
-2020/05/20 17:59:50 17717 CLOSED (dial tcp 127.0.0.1:17717: socket: too many open files)
-2020/05/20 17:59:50 17839 CLOSED (dial tcp 127.0.0.1:17839: socket: too many open files)
-2020/05/20 17:59:50 18511 CLOSED (dial tcp 127.0.0.1:18511: socket: too many open files)
-2020/05/20 17:59:50 18387 CLOSED (dial tcp 127.0.0.1:18387: socket: too many open files)
-2020/05/20 17:59:50 18307 CLOSED (dial tcp 127.0.0.1:18307: socket: too many open files)
-2020/05/20 17:59:50 17968 CLOSED (dial tcp 127.0.0.1:17968: socket: too many open files)
+$ ulimit -n 100; go run main.go -from 5000 -to 65535
+```
 
+```bash
+2024/05/20 17:59:49 5078 CLOSED (dial tcp 127.0.0.1:5078: connect: connection refused)
+2024/05/20 17:59:49 5310 CLOSED (dial tcp 127.0.0.1:5310: connect: connection refused)
+2024/05/20 17:59:49 5353 CLOSED (dial tcp 127.0.0.1:5353: connect: connection refused)
+2024/05/20 17:59:49 5094 CLOSED (dial tcp 127.0.0.1:5094: connect: connection refused)
+2024/05/20 17:59:49 5275 CLOSED (dial tcp 127.0.0.1:5275: connect: connection refused)
+2024/05/20 17:59:49 5077 CLOSED (dial tcp 127.0.0.1:5077: connect: connection refused)
+2024/05/20 17:59:50 5273 CLOSED (dial tcp 127.0.0.1:5273: connect: connection refused)
+2024/05/20 17:59:50 18385 CLOSED (dial tcp 127.0.0.1:18385: socket: too many open files)
+2024/05/20 17:59:50 17716 CLOSED (dial tcp 127.0.0.1:17716: socket: too many open files)
+2024/05/20 17:59:50 17838 CLOSED (dial tcp 127.0.0.1:17838: socket: too many open files)
+2024/05/20 17:59:50 18635 CLOSED (dial tcp 127.0.0.1:18635: socket: too many open files)
+2024/05/20 17:59:50 18386 CLOSED (dial tcp 127.0.0.1:18386: socket: too many open files)
+2024/05/20 17:59:50 17717 CLOSED (dial tcp 127.0.0.1:17717: socket: too many open files)
+2024/05/20 17:59:50 17839 CLOSED (dial tcp 127.0.0.1:17839: socket: too many open files)
+2024/05/20 17:59:50 18511 CLOSED (dial tcp 127.0.0.1:18511: socket: too many open files)
+2024/05/20 17:59:50 18387 CLOSED (dial tcp 127.0.0.1:18387: socket: too many open files)
+2024/05/20 17:59:50 18307 CLOSED (dial tcp 127.0.0.1:18307: socket: too many open files)
+2024/05/20 17:59:50 17968 CLOSED (dial tcp 127.0.0.1:17968: socket: too many open files)
 ```
 
 As we iterated over the wide range of ports fed in by the end-user, we eventually ran into a system limit on the number of file handles our program was allowed to have. To control the number of goroutines we're spinning up, we can use the "worker pool" pattern.

@@ -298,4 +298,19 @@ In this iteration, you'll use what you learned from the previous one to add trac
 1. Instrument all your API endpoints
 2. Issue multiple requests against your running server to capture traces.
 3. Go to the Honeycomb dashboard to observe your traces.
-. 
+
+
+## Project 5: Working with LLMs
+
+In this project, you're tasked with generating embeddings and storing them in a vector database, a common part of Generative AI projects.
+
+### Objectives
+1. Write a program that you will invoke with an argument to a text file. A text book from the Gutenberg project is a great option.
+2. Your program must iterate through all the tech in the text file and create chunks of roughly 512 characters each for the next step.
+3. Each chunk of text must then be converted into embeddings (`[]float32` values) that you will store in a vector database.
+4. For each chunk and related embeddings, store an entry in your vector database.
+5. Demonstrate successful retrieval of related records by performing a similarity search.
+
+### What you'll need
+- Vector database: pgvector or ChromaDB
+- Local model: Ollama running [all-minilm](https://ollama.com/library/all-minilm).

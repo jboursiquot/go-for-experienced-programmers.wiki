@@ -41,7 +41,6 @@ global val =  updated global
 local val =  100
 ```
 
-
 ## Challenge 3: Working wih Composite Types
 
 Let's exercise our composite type muscles in this challenge by creating a library to house some books by various authors. This library should allow us to look up books by author's name and print out details about the book such as its title and author.

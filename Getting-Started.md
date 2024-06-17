@@ -138,7 +138,7 @@ Observe the error returned:
 main.go:6:2: no required module provides package github.com/jboursiquot/go-proverbs: go.mod file not found in current directory or any parent directory; see 'go help modules'
 ```
 
-This tells us we do not have the imported `go-proverbs` project available locally. To retrieve it, we must first make our project module-aware. We'll have a whole section on Modules later on but for now, follow the following steps:
+This tells us we do not have the imported `go-proverbs` project available locally. To retrieve it, we must first make our project module-aware. We'll have a whole section on Modules later on but for now, follow these steps:
 
 3️⃣ In your project's folder, issue the following command: `go mod init`. This creates a `go.mod` file that will now track your project's third-party dependencies. If you run into a "cannot determine module path for source directory..." error, use `go mod init hellogopher` where the `hellogopher` represents your project's module name.
 
@@ -146,7 +146,7 @@ This tells us we do not have the imported `go-proverbs` project available locall
 
 5️⃣ You are now ready to run your project: `go run main.go`
 
-> `go run` builds, executes, then discards of the build artifact after execution.
+> `go run` builds, executes, then discards the build artifact after execution.
 
 6️⃣ After typing in this code and running it as is, take the following steps:
 
@@ -166,9 +166,9 @@ This tells us we do not have the imported `go-proverbs` project available locall
 
 ## Looking up documentation
 
-Looking up package documentation is something you'll be doing often. [pkg.go.dev](https://pkg.go.dev/) has become the official place to discover packages and their documentation. You'll find both standard library and community packages indexed.
+Looking up package documentation is something you'll be doing often. [pkg.go.dev](https://pkg.go.dev/) is the official site to discover packages and their documentation. You'll find both standard library and community packages indexed.
 
-Other documentation sites you may come across:
+Other documentation sites you will find useful:
 
 - [https://go.dev/doc](https://go.dev/doc/) (Good general starting point)
 - [https://pkg.go.dev/std](https://pkg.go.dev/std) (Standard Library)
@@ -178,7 +178,7 @@ Other documentation sites you may come across:
 There are two kinds of Go projects you create:
 
 1. those meant to be built and executed as we saw in the exercise above
-2. those meant to be imported and used within your executables as we saw with the `fmt` package being imported into our program
+2. those meant to be imported and used within your executables as we saw with the `go-proverbs` package being imported into our program
 
 You will undoubtedly find yourself creating a lot of packages for use across projects. Let's get some practice creating them.
 
@@ -213,7 +213,7 @@ Feel free to use your own name and location here :wink:.
 In this section, we covered the following:
 
 - The Go toolchain's run and build commands
-- How to look up Go package documentation
+- How to look up package documentation
 - The difference between library code and executable code
 - Reviewed some of the building blocks of Go programming
 
