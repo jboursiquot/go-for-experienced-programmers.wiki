@@ -127,7 +127,7 @@ $ ulimit -n 100; go run main.go -from 5000 -to 65535
 
 As we iterated over the wide range of ports fed in by the end-user, we eventually ran into a system limit on the number of file handles our program was allowed to have. To control the number of goroutines we're spinning up, we can use the "worker pool" pattern.
 
-## Exercice 2: Managing Unbounded Concurrecy
+## Exercice 2: Managing Unbounded Concurrency
 
 The [worker pool](https://gobyexample.com/worker-pools) pattern is a common one used to control the number of goroutines that are running concurrently at any given time.  Before diving in, you'll need to be familiar with [Channels](https://gobyexample.com/channels), [Buffered Channels](https://gobyexample.com/channel-buffering), and [Channel Synchronization](https://gobyexample.com/channel-synchronization).
 
