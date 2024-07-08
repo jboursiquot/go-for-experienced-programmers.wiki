@@ -3,6 +3,7 @@
 * [Language Basics][language-basics]
 * [Command Line Tools][cli]
 * [Testing][testing]
+* [Benchmarking][benchmarking]
 * [Interfaces][interfaces]
 * [Generics][generics]
 * [HTTP Servers & Clients][http]
@@ -18,6 +19,7 @@
 [language-basics]:https://github.com/jboursiquot/go-for-experienced-programmers/wiki/Language-Basics
 [cli]:https://github.com/jboursiquot/go-for-experienced-programmers/wiki/Command-Line-Tools
 [testing]:https://github.com/jboursiquot/go-for-experienced-programmers/wiki/Testing
+[benchmarking]:https://github.com/jboursiquot/go-for-experienced-programmers/wiki/Benchmarking
 [interfaces]:https://github.com/jboursiquot/go-for-experienced-programmers/wiki/Interfaces
 [generics]:https://github.com/jboursiquot/go-for-experienced-programmers/wiki/Generics
 [http]:https://github.com/jboursiquot/go-for-experienced-programmers/wiki/HTTP

@@ -243,9 +243,11 @@ Modify your solution to Exercise 2 to add a `TestMain` function. In it, you can 
 - Read the [Overview section](https://golang.org/pkg/testing/) of the documentation page on the testing package.
 - Check out [Testing](https://gobyexample.com/testing)
 
-## Benchmarks
+## Intro to Benchmarks
 
-Go's `testing` package has built-in support for benchmarking the performance of Go code. In this section, we'll see how to write some simple benchmarks. That said, it's important to understand that performance tuning in Go (of which benchmarking plays a part) requires more coverage and time than we've dedicated to it here. See [Profiling Go Programs](https://github.com/golang/go/wiki/CommonMistakes) as a starting point. Now on to our benchmarks.
+Go's `testing` package has built-in support for benchmarking the performance of Go code. In this section, we'll see how to write some simple benchmarks. 
+
+> Benchmarking plays a part in performance tuning which is covered in the Advanced portion of this section. If you're interested in diving deeper, start with [Profiling Go Programs](https://github.com/golang/go/wiki/CommonMistakes).
 
 Take the common recursive fibonacci implementation below:
 
