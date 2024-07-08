@@ -12,7 +12,7 @@ On this page:
 
 We'll dive right in to experience working with Go through a simple program. We'll use the [Go Playground](https://play.go.dev) for this exercise to avoid getting bogged down by any local development setup issues (which we'll tackle next).
 
-Copy the following code and paste it in a brand new Go Playground session (overwrite/clear out the default program):
+Copy the following program into a brand new [Go Playground](https://go.dev/play/) session (overwrite/clear out the default program):
 
 ```go
 package main
@@ -44,15 +44,17 @@ func main() {
 }
 ```
 
+> Alternatively, you can use [https://goplay.tools](https://goplay.tools/) as a Go playground.
+
 ### Instructor-led discussions:
 
 - Constants vs variables
 - Executable entry point (i.e. func main())
 - Declarations and assignments
-- Scope
+- Variable scopes
 - Packages (library vs executable)
-- Imports (dependencies; how the playground treats dependencies)
-- Using imports (e.g. `fmt`)
+- Imports (dependencies, `init` execution order)
+- Using imports (aliases, imports with blank identifier)
 - Standard library vs external dependencies
 
 ## Development Environment Setup
@@ -118,18 +120,17 @@ func main() {
 
 :three: Try to run the program.
 
-```
-$ go build -o program .
-$ ./program
-
+```bash
+go build -o program .
+./program
 ```
 
 > `go build` produces an executable that you can run locally. Want to learn about cross-platform builds? Go [here](https://github.com/golang/go/wiki/WindowsCrossCompiling).
 
 Or
 
-```
-$ go run main.go
+```bash
+go run main.go
 ```
 
 Observe the error returned:
@@ -140,7 +141,7 @@ main.go:6:2: no required module provides package github.com/jboursiquot/go-prove
 
 This tells us we do not have the imported `go-proverbs` project available locally. To retrieve it, we must first make our project module-aware. We'll have a whole section on Modules later on but for now, follow these steps:
 
-3️⃣ In your project's folder, issue the following command: `go mod init`. This creates a `go.mod` file that will now track your project's third-party dependencies. If you run into a "cannot determine module path for source directory..." error, use `go mod init hellogopher` where the `hellogopher` represents your project's module name.
+3️⃣ In your project's folder, issue the following command: `go mod init`. This creates a `go.mod` file that will now track your project's third-party dependencies. If you run into a "`cannot determine module path for source directory...`" error, use `go mod init github.com/<your-username>/hellogopher` where the `hellogopher` represents your project's module name.
 
 4️⃣ Before we can run our project, we must retrieve its dependencies. Issue the following command: `go mod tidy`.
 
@@ -161,7 +162,7 @@ This tells us we do not have the imported `go-proverbs` project available locall
 
 - Packages (library vs executable)
 - Imports (dependencies and your local dev environment)
-- Using imports (e.g. fmt)
+- Using imports
 - Standard library vs external dependencies in your local dev environment
 
 ## Looking up documentation
@@ -199,8 +200,8 @@ In this exercise, we'll create a package that is meant to be used as a library r
 
 Example output:
 
-```
-$ go run main.go
+```bash
+go run main.go
 ...
 My name is JOHNNY and I'm from Haiti.
 ...
