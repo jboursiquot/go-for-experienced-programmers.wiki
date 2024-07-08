@@ -172,10 +172,10 @@ In this exercise, you will build on what you've done in the previous exercise bu
 
 1. Your program should make use of a standard library package to read the file.
 2. Always handle your errors. If reading the file fails, you should stop execution of the program with an error message.
-3. Reading a file's content yields a slice of bytes ([]byte). If you're working with strings, you may need to make a type conversion.
+3. Reading a file's content yields a slice of bytes (`[]byte`). If you're working with strings, you may need to make a type conversion.
 4. Your program's output should be the exact same as the previous exercise.
 
-> :bulb: Most of your program will not change. Use the standard library to find the means of reading a file (all at once to keep things simple for now), and using that content to do what you were doing before.
+> :bulb: Most of your program will not change. Use the standard library to find the means of reading a file (it's ok to read all of the file's content at once to keep things simple for now), and using that content to do what you were doing before.
 
 ## Summary
 
