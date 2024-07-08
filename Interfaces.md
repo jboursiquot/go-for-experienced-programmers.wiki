@@ -102,7 +102,7 @@ type Person struct {
 var client *dynamodb.DynamoDB
 
 func main() {
-    client = dynamodb.New(aws.NewConfig().WithRegion("us-east-1")),
+    client = dynamodb.New(aws.NewConfig().WithRegion("us-east-1"))
 
 	ctx := context.Background()
 	person := &Person{Name: "John Doe"}
