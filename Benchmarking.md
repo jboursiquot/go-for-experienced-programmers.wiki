@@ -45,6 +45,21 @@ PASS
 ok      github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example       4.246s
 ```
 
+Same benchmarks on a newer machine (with `cpu` now included as of version 1.20):
+
+```bash
+$ go test -bench=. ./04-testing/benchmarking/example/...
+goos: darwin
+goarch: arm64
+pkg: github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example
+cpu: Apple M3 Pro
+BenchmarkFib1-12        820517028                1.258 ns/op
+BenchmarkFib10-12        7773180               150.3 ns/op
+BenchmarkFib20-12          53832             19226 ns/op
+PASS
+ok      github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example   4.788s
+```
+
 Some observations:
 
 1. Unlike regular tests that start with `Test`, benchmarks start with `Benchmark`.
@@ -63,10 +78,11 @@ BenchmarkFib1-8         523323414                2.043 ns/op
 
 1. `goos: darwin`: The benchmarks are running on macOS.
 2. `goarch: arm64`: The benchmarks are running on an ARM64 architecture.
-3. `pkg: github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example`: The benchmarks are for the specified Go package.
-4. `BenchmarkFib1-8` indicates the name of the benchmark function (`BenchmarkFib1`) and the number of CPU cores used (8 in this case).
-5. `523323414` indicates how many times the benchmark function was executed during the benchmark test. The benchmarking tool runs the function multiple times to get a reliable measurement.
-6. `2.043 ns/op` is the average time taken for each iteration of the benchmark function, measured in nanoseconds per operation (ns/op).
+3. `cpu`: The name of the CPU model on which the benchmark was run.
+4. `pkg: github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example`: The benchmarks are for the specified Go package.
+5. `BenchmarkFib1-8` indicates the name of the benchmark function (`BenchmarkFib1`) and the number of CPU cores used (8 in this case).
+6. `523323414` indicates how many times the benchmark function was executed during the benchmark test. The benchmarking tool runs the function multiple times to get a reliable measurement.
+7. `2.043 ns/op` is the average time taken for each iteration of the benchmark function, measured in nanoseconds per operation (ns/op).
 
 ## Memory benchmarks
 
@@ -86,6 +102,20 @@ BenchmarkFib20-8           53047             22562 ns/op               0 B/op   
 PASS
 ok      github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example       4.278s
 ```
+Same benchmarks on a newer machine (with `cpu` now included as of version 1.20):
+
+```bash
+go test -bench=. -benchmem ./04-testing/benchmarking/example/...
+goos: darwin
+goarch: arm64
+pkg: github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example
+cpu: Apple M3 Pro
+BenchmarkFib1-12        797619324                1.254 ns/op           0 B/op          0 allocs/op
+BenchmarkFib10-12        7868782               154.2 ns/op             0 B/op          0 allocs/op
+BenchmarkFib20-12          63471             19002 ns/op               0 B/op          0 allocs/op
+PASS
+ok      github.com/jboursiquot/go-for-experienced-programmers/04-testing/benchmarking/example   5.130s
+```
 
 The addition of a `-benchmem` flag on the `go test -bench=.` command will cause the output to contain two more columns:
 
@@ -94,7 +124,7 @@ The addition of a `-benchmem` flag on the `go test -bench=.` command will cause 
 
 ## Using benchmarks for performance optimization
 
-When considering performance optimization, it's important to focus on areas of your program where meaningful impact can be had. We'll use the benchmarking tools at our disposal to help us improve the performance of code that identifies palindromes (a word, phrase, or sequence that reads the same backward as forward, e.g., madam or nurses run).
+When considering performance optimization, it's important to focus on areas of your program where meaningful impact can be had. We'll use the benchmarking tools at our disposal to help us improve the performance of code that identifies palindromes (a word, phrase, or sequence that reads the same backward as forward, e.g., madam or nurses).
 
 Consider the initial implementation of the code:
 
@@ -281,7 +311,7 @@ Showing top 10 nodes out of 74
 $ 
 ```
 
-The `top` command shows the top 10 hotspots befault. Some explanations regarding `flat  flat%   sum%        cum   cum%`:
+The `top` command shows the top 10 hotspots by default. Some explanations regarding `flat flat% sum% cum cum%`:
 
 1. `flat`: This column shows the total amount of time spent in a particular function itself, excluding the time spent in functions called by it.
 2. `flat%`: This column shows the percentage of the total profiling time spent in a particular function itself.
@@ -448,7 +478,9 @@ When there are benchmarks with different configuration (for example, from differ
 Additional exploration:
 
 - Use `go tool pprof` to see how the optimized version of the program fairs now with regards to CPU utilization.
-- Use `go tool pprof -http=8080` to launch a browser-based explorer of the profile and poke around. 
+- Use `go tool pprof -http=:8080` to launch a browser-based explorer of the profile and poke around. 
+
+> If you're not yet comfortable with Go concurrency, return to the following exercices after the **Concurrency** section of this workshop.
 
 ## Exercise 1
 
@@ -522,3 +554,12 @@ FindPalindromes/75-8    5.000 ± 0%   155.000 ± 0%  +3000.00% (p=0.000 n=10)   
 FindPalindromes/100-8   7.000 ± 0%   207.000 ± 0%  +2857.14% (p=0.000 n=10)   210.000 ± 0%  +2900.00% (p=0.000 n=10)   18.000 ± 0%  +157.14% (p=0.000 n=10)
 geomean                 4.787          115.6       +2314.92%                    119.0       +2386.46%                   15.94       +232.94%
 ```
+
+## Summary
+
+This section introduced you to the basic techniques for Go benchmarking and profiling. You learned about:
+
+- Benchmark Functions: Use `testing.B` to create benchmark functions.
+- Benchmarking Tools: Utilize `go test -bench` for running benchmarks.
+- Analyzing Profiles: Use `go tool pprof` to analyze the generated profiles.
+- Optimizing Code: Identify bottlenecks and optimize the code based on profiling results.
