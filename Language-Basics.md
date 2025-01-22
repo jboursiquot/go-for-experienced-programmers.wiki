@@ -32,6 +32,8 @@ Don't panic.
 
 Given the newline-delimited proverbs string, count the number of words that appear on each line.
 
+> :bulb: If you see `RR` throughout this material, it stands for "Recommended Reading" and points you additional resouces for deeper understanding.
+
 #### What you need to know
 
 - [Values](https://gobyexample.com/values)
@@ -41,8 +43,8 @@ Given the newline-delimited proverbs string, count the number of words that appe
 - [If/Else](https://gobyexample.com/if-else)
 - [Switch](https://gobyexample.com/switch)
 - [Arrays](https://gobyexample.com/arrays)
-- [Slices](https://gobyexample.com/slices)
-- [Range](https://gobyexample.com/range)
+- [Slices](https://gobyexample.com/slices) ([RR](https://go.dev/blog/slices-intro))
+- [Range](https://gobyexample.com/range) 
 
 > :bookmark: You will also find [Strings, bytes, and runes](https://blog.golang.org/strings) blog useful for understanding how Go treats strings.
 
