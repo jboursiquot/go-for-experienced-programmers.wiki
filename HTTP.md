@@ -97,7 +97,7 @@ In the above, note the use of the `http.HandleFunc` function that turns an anony
 
 When building HTTP servers and applications, you typically want to _route_ requests for different endpoints to separate handlers. The construct that handles this routing is commonly referred to as a "multiplexer" or "mux" for short. In Go, the `ServeMux` type is what handles this routing logic.
 
-By default, Go will make use of its own `DefaultServeMux` when you don't specify one. Look back at the [`http.ListenAndServe` documentation](https://golang.org/pkg/net/http/#ListenAndServe) for when this happens. Here's the example code:
+By default, Go will make use of its own `DefaultServeMux` when you don't specify one. Look back at the [`http.ListenAndServe` documentation](https://pkg.go.dev/net/http#ListenAndServe) for when this happens. Here's the example code:
 
 ```go
 package main
@@ -174,6 +174,96 @@ Use a client to issue multiple requests to the routes listed above and note the 
 
 Try sending a request to an endpoint that you did not specify in your routing (e.g. /foo). Does the server still respond? Why/why not?
 
+## Enchanced Routing
+
+As of version 1.22, the net/http package’s router has seen some improvements around [path pattern matching and wildcards](https://pkg.go.dev/net/http#ServeMux).
+
+> :bulb: Recommended Reading: [Routing Enhancements](https://go.dev/blog/routing-enhancements).
+
+We can now specify the HTTP method we want to match on when we define our routes and also capture any path variables we may need in our handlers. Here's an example:
+
+```go
+package main
+
+import (
+	"fmt"
+	"log"
+	"net/http"
+)
+
+var stats map[string]map[string]int
+
+func init() {
+	stats = make(map[string]map[string]int)
+	stats["morning"] = make(map[string]int)
+	stats["evening"] = make(map[string]int)
+}
+
+type morningHandler struct {
+	requestCount int
+}
+
+func (mh *morningHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	mh.requestCount++
+
+	beverage := r.PathValue("beverage")
+	temperature := r.PathValue("temperature")
+
+	if beverage == "" || temperature == "" {
+		http.Error(w, "beverage and temperature are required", http.StatusBadRequest)
+		return
+	}
+
+	stats["morning"][beverage]++
+	stats["morning"][temperature]++
+
+	fmt.Fprintf(w, "Good Morning! Have some %s %s.", temperature, beverage)
+}
+
+type eveningHandler struct {
+	requestCount int
+}
+
+func (eh *eveningHandler) HandleEvening(w http.ResponseWriter, r *http.Request) {
+	eh.requestCount++
+	fmt.Fprintf(w, "Good Evening!")
+}
+
+func (eh *eveningHandler) HandleEveningBeverage(w http.ResponseWriter, r *http.Request) {
+	eh.requestCount++
+
+	beverage := r.PathValue("beverage")
+	if beverage == "" {
+		http.Error(w, "beverage is required", http.StatusBadRequest)
+		return
+	}
+
+	stats["evening"][beverage]++
+
+	fmt.Fprintf(w, "Good Evening! Have some %s.", beverage)
+}
+
+func main() {
+	eh := &eveningHandler{}
+	mh := &morningHandler{}
+
+	mux := http.NewServeMux()
+	mux.Handle("GET /evening", http.HandlerFunc(eh.HandleEvening))
+	mux.Handle("GET /evening/{beverage}", http.HandlerFunc(eh.HandleEveningBeverage))
+	mux.Handle("GET /morning/{beverage}/{temperature}", mh)
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "Greetings!")
+	})
+	mux.HandleFunc("/stats", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintf(w, "Morning: %v\n", stats["morning"])
+		fmt.Fprintf(w, "Evening: %v\n", stats["evening"])
+	})
+
+	log.Println("Listening on 8080...")
+	log.Fatal(http.ListenAndServe("127.0.0.1:8080", mux))
+}
+```
+
 ### Exercise 3
 
 ```
@@ -199,16 +289,12 @@ Given our short list of proverbs above, write an HTTP server that responds to th
 ### Objectives
 
 1. Create a custom ServeMux
-2. Interrogate the incoming http.Request (its path and method) to decide how to handle the request.
+2. Use enhanced routing features of `net/http` to handle requests.
 3. Learn to write HTTP headers and appropriate status codes
 
 ## Other Muxes
 
-Unless your application only needs simple routing logic, the `DefaultServeMux` will typically be lacking in functionality for production-grade code. 
-
-Typical REST APIs, for example, may include a variety of details in the request path (e.g. `/user/{user-id}/orders/{order-id}/status`) and HTTP methods (`GET`, `POST`, `PUT`), a combination which requires some non-trivial wrangling if you're using the standard `ServeMux`. 
-
-You'll come across several community-based multiplexers that offer a more feature-rich experience for routing and more. Check out the following once you get comfortable with the limitations of the standard library ServeMux:
+In most cases, the standard library's ServeMux is good enough for basic routing and pattern matching. That said, you'll come across several community-based multiplexers that offer a more feature-rich experience if you need it. Check out the following once you get comfortable with the limitations of the standard library ServeMux:
 
 1. [gin](https://github.com/gin-gonic/gin) (lightweight)
 2. [labstack/echo](https://github.com/labstack/echo) (lightweight)
@@ -258,8 +344,6 @@ The Go toolchain also provides a richer coverage report experience through a gen
 
 :bulb: Rather than running the multi-step process of generating the coverage report manually, you could use tools like Make to bundle all of the commands under one call.
 
-:bulb: You may also find [GoConvey](http://goconvey.co/) useful as it provides an intuitive and pleasant-looking browser GUI that refreshes while you change the code. It uses all the same standard Go tooling behind the scenes so you can use it on new or existing projects aline.
-
 ## Summary
 
-This section packed a lot of information and we've only covered the minimum you need to understand in order to dive deeper. We saw how to use the `Handler` interface, how to use the `HandlerFunc` helper, what multiplexers are and how to make your own, how to test handlers, and how to get test coverage reports. In the next section, we'll cover more advanced HTTP topics like throttling and backoff strategies.
+This section packed a lot of information and we've only covered the minimum you need to understand in order to dive deeper. We saw how to use the `Handler` interface, how to use the `HandlerFunc` helper, what multiplexers are, how to use the `net/http` package's built-in support for path variable matching and routing, how to test handlers, and how to get test coverage reports. In the next section, we'll cover more advanced HTTP topics like throttling and backoff strategies.
