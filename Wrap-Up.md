@@ -12,9 +12,13 @@ https://github.com/jboursiquot/go-for-experienced-programmers
 
 ### Required Reading
 
-- [How to write Go code](https://golang.org/doc/code.html)
-- [Effective Go](https://golang.org/doc/effective_go.html)
-- [Go Wiki](https://github.com/golang/go/wiki)
+- [How to write Go code](https://go.dev/doc/code)
+- [Effective Go](https://go.dev/doc/effective_go)
+- [Go Wiki](https://go.dev/wiki/)
+
+### Trending Topics
+- [AI with Go](https://go.dev/wiki/AI)
+- [Building LLM-powered applications in Go](https://go.dev/blog/llmpowered)
 
 ### Getting Help
 
