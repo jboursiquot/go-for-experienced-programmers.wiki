@@ -3,7 +3,7 @@ Full-Day Intermediate-level workshop
 
 ## Description
 
-You’re an experienced programmer looking to get up and running quickly with Go. You want the knowledge, tools, and techniques to write idiomatic, professional-grade Go using fun exercises that get you comfortable with the language and its ecosystem. This is the workshop you’re looking for.
+You’re an experienced programmer looking to get up and running quickly with Go. You don't blindly accept LLM-generated code. You want the knowledge, tools, and techniques to write idiomatic, professional-grade Go using fun exercises that get you comfortable with the language and its ecosystem. This is the workshop you’re looking for.
 
 This immersive and hands-on workshop is designed to equip you with the essential knowledge and practical experience to become a proficient Go developer. Throughout this intensive training, you'll discover the core principles and advanced techniques that make Go a standout language for building robust and high-performance applications.
 
@@ -21,22 +21,26 @@ This immersive and hands-on workshop is designed to equip you with the essential
 
 ## Some of what you’ll work on during the workshop
 
+- Build command line tooling
 - Build a REST API with a Database
 - Write a Highly-Concurrent Port Scanner
-- Build a URL Shortener and deploy with AWS Lambda and DynamoDB
 - Write a Load Balancer
+- Build a URL Shortener and deploy with AWS Lambda and DynamoDB
+- Work with Large Language Models (LLMs) in your projects
 
 ## Prerequisites
 
 - Complete the Go Tour
-- Browse through Go by Example
+- Browse through Go by Example- 
 - Introduce yourself to OpenTelemetry (optional but recommended)
+- Introduce yourself to LLMs concepts
 
 ## Preparation
 
 - Have a GitHub account
 - Have an AWS account and the awscli configured locally (the services we use will fit comfortably with the free tier AWS provides)
+- Have an OpenAI account
 - Install Docker
-- Have a functioning Go environment installed with Go 1.20 or later
+- Install Ollama
+- Have a functioning Go environment installed with Go 1.23 or later
 - Use an editor/IDE with Go plugin installed
-- Computers should be capable of modern software development, such as access to install and run binaries, install a code editor, etc.
