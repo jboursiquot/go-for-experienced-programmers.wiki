@@ -44,3 +44,4 @@ This immersive and hands-on workshop is designed to equip you with the essential
 - Install Ollama
 - Have a functioning Go environment installed with Go 1.23 or later
 - Use an editor/IDE with Go plugin installed
+- Check out the [Go Wiki](https://go.dev/wiki/) for lots of "getting started" resources
