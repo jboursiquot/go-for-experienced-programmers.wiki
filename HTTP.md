@@ -332,9 +332,7 @@ ok      github.com/jboursiquot/go-in-3-weeks/exercises/http/e4   0.020s
 
 ### Exercise 5
 
-The Go toolchain also provides a richer coverage report experience through a generated HTML report. Your task is to figure out the command line options for producing and consuming this report. For example, the richer version of the coverage report above for the solution looks like this:
-
-![Test Coverage](images/http-e5.png)
+The Go toolchain also provides a richer coverage report experience through a generated HTML report. Your task is to figure out the command line options for producing and consuming this report. *Hint: Check out Exercise 4's Makefile.*
 
 > Check out [The cover story](https://blog.golang.org/cover) for an interesting read of how the cover tool is used in Go.
 
