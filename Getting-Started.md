@@ -143,7 +143,9 @@ This tells us we do not have the imported `go-proverbs` project available locall
 
 3️⃣ In your project's folder, issue the following command: `go mod init`. This creates a `go.mod` file that will now track your project's third-party dependencies. If you run into a "`cannot determine module path for source directory...`" error, use `go mod init github.com/<your-username>/hellogopher` where the `hellogopher` represents your project's module name.
 
-4️⃣ Before we can run our project, we must retrieve its dependencies. Issue the following command: `go mod tidy`.
+4️⃣ Before we can run our project, we must retrieve its dependencies. Issue the following command: `go mod tidy`. 
+
+> This will examine all of the source code in your project and determine which dependencies are required, include indirect ones. Any module you do not already have locally will be downloaded and your project's `go.mod` file will be updated to reflect the versions of the dependencies you now have.
 
 5️⃣ You are now ready to run your project: `go run main.go`
 
