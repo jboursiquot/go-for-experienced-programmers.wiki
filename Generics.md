@@ -378,6 +378,11 @@ In practice...
 
 As the use of generics starts to spread, best practices and patterns will also emerge. The following are just a handful of observations of the types of approaches the community is starting to explore.
 
+### Standard Library Packages
+
+- The `slices` package in the standard library is a good example of a package that uses generics. It provides functions for working with slices of any type.
+- The `maps` package is another example of a package that uses generics. It provides functions for working with maps of any type.
+
 ### Standard Library Constraints
 
 There are common sets of interfaces that the Go standard library makes available today for use as part of the `constraints` experimental package. 
@@ -477,11 +482,13 @@ func main() {
 }
 ```
 
-### Other notables
+The `maps` package now has a built-in mechanism to get the keys of a map. See the [`keys`](https://pkg.go.dev/maps#Keys) function documentation.
 
-- [Generics: cannot use common struct fields of a type set. #48522](https://github.com/golang/go/issues/48522)
+### Interesting Reads/Projects
+
 - [Generic facilitators in Go](https://rakyll.org/generics-facilititators/) by JBD
 - [Service Weaver by Google](https://opensource.googleblog.com/2023/03/introducing-service-weaver-framework-for-writing-distributed-applications.html)
+- [Generic Type Alias support](https://github.com/golang/go/issues/46477)
 
 ## When to use Generics
 
