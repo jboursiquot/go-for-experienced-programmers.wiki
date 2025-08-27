@@ -376,8 +376,6 @@ In practice...
 
 ## Emerging Patterns
 
-As the use of generics starts to spread, best practices and patterns will also emerge. The following are just a handful of observations of the types of approaches the community is starting to explore.
-
 ### Standard Library Packages
 
 - The `slices` package in the standard library is a good example of a package that uses generics. It provides functions for working with slices of any type.
@@ -456,33 +454,6 @@ func (n *node[T]) add(next *node[T]) {
    n.next = next
 }
 ```
-
-### Using Predeclared Identifiers: Comparables
-
-Go 1.18 adds an additional predeclared identifier known as `comparable` which when used as the type for a parameter means that values of that type can be compared with one another using the `==` and `!=` operators.
-
-> See language spec for more: https://go.dev/ref/spec on predeclared identifiers.
-
-Let's say we needed a way to get all the keys from a map. One implementation using `comparable` looks like this:
-
-```go
-// https://go.dev/play/p/2FycmAnxj-b
-
-func keys[K comparable, V any](m map[K]V) []K {
-	r := make([]K, 0, len(m))
-	for k := range m {
-		r = append(r, k)
-	}
-	return r
-}
-
-func main() {
-	m := map[string]int{"a": 1, "b": 2, "c": 3}
-	fmt.Println(keys(m)) // [a b c]
-}
-```
-
-The `maps` package now has a built-in mechanism to get the keys of a map. See the [`keys`](https://pkg.go.dev/maps#Keys) function documentation.
 
 ### Interesting Reads/Projects
 
